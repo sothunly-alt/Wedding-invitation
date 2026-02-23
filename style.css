@@ -1,0 +1,808 @@
+/* ============================================
+   KHMER ROYAL WEDDING INVITATION — STYLES
+   Theme: Burgundy & Royal Gold Elegance
+   Font: Playfair Display for Couple Names
+   ============================================ */
+
+/* --- CSS Custom Properties (Design Tokens) --- */
+:root {
+    /* Color Palette */
+    --color-burgundy-dark: #1a0202;
+    --color-burgundy: #2c0505;
+    --color-burgundy-light: #4a0e0e;
+    --color-gold-primary: #D4AF37;
+    --color-gold-light: #F4DF8D;
+    --color-gold-dark: #8a6e18;
+    --color-cream: #fffdf5;
+    --color-text-primary: #f9f9f9;
+    --color-text-secondary: #d4c5b0;
+    --color-text-dark: #2c0505;
+    
+    /* Typography */
+    --font-serif: 'Playfair Display', serif;
+    --font-khmer: 'Battambang', cursive;
+    
+    /* Spacing & Layout */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --border-radius: 8px;
+    --border-radius-lg: 16px;
+    
+    /* Transitions & Animation */
+    --transition-fast: 0.3s ease;
+    --transition-medium: 0.6s ease;
+    --transition-slow: 1s ease-in-out;
+    
+    /* Shadows & Effects */
+    --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.4);
+    --shadow-gold: 0 0 20px rgba(212, 175, 55, 0.3);
+    --glow-gold: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+/* --- Global Reset & Base Styles --- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-serif);
+    background: var(--color-burgundy);
+    background-image: 
+        radial-gradient(ellipse at center, var(--color-burgundy-light) 0%, var(--color-burgundy-dark) 100%),
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212, 175, 55, 0.03) 10px, rgba(212, 175, 55, 0.03) 20px);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Page Section Management --- */
+.page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-md);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-slow), visibility var(--transition-slow);
+    z-index: 1;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+/* Hide non-active pages from interaction */
+.page:not(.active) {
+    pointer-events: none;
+}
+
+/* ============================================
+   SECTION 1: ROYAL ENTRY SCREEN (Intro)
+   ============================================ */
+#intro-page {
+    background: 
+        radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+}
+
+/* Subtle background ornament pattern */
+.ornament-bg {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 2px 2px, var(--color-gold-primary) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.intro-content {
+    text-align: center;
+    max-width: 500px;
+    padding: var(--spacing-lg);
+    animation: fadeInUp var(--transition-medium) forwards;
+}
+
+/* Decorative gold dividers */
+.gold-divider {
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--color-gold-primary), 
+        var(--color-gold-light), 
+        var(--color-gold-primary), 
+        transparent);
+    margin: var(--spacing-md) auto;
+    position: relative;
+    max-width: 200px;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+    content: "✦";
+    position: absolute;
+    color: var(--color-gold-light);
+    font-size: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.gold-divider::before { left: -12px; }
+.gold-divider::after { right: -12px; }
+.gold-divider.bottom::before { left: auto; right: -12px; }
+.gold-divider.bottom::after { right: auto; left: -12px; }
+
+/* Intro Typography */
+.intro-text {
+    margin-bottom: var(--spacing-lg);
+}
+
+.khmer-text {
+    font-family: var(--font-khmer);
+    font-size: 1.2rem;
+    color: var(--color-gold-light);
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: 1px;
+}
+
+.intro-title {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.intro-subtitle {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+/* Couple Preview Names - UPDATED (Playfair Display, Italic) */
+.couple-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-lg) 0;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.name-preview {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--color-gold-primary);
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: 1px;
+}
+
+.ampersand {
+    font-family: var(--font-serif);
+    color: var(--color-gold-light);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+/* Royal Button with Glow Effect */
+.royal-btn {
+    position: relative;
+    background: transparent;
+    border: 2px solid var(--color-gold-primary);
+    color: var(--color-gold-light);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 50px;
+    overflow: hidden;
+    transition: all var(--transition-fast);
+    margin: var(--spacing-md) 0;
+}
+
+.royal-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-gold-primary), var(--color-gold-light));
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    z-index: -1;
+}
+
+.royal-btn:hover {
+    color: var(--color-burgundy-dark);
+    box-shadow: var(--glow-gold);
+    transform: translateY(-2px);
+}
+
+.royal-btn:hover::before {
+    opacity: 0.15;
+}
+
+.btn-glow {
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    border-radius: inherit;
+}
+
+.royal-btn:hover .btn-glow {
+    animation: glowPulse 2s infinite;
+}
+
+/* Corner Ornaments (CSS-only Khmer-inspired motifs) */
+.corner-ornament {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--color-gold-primary);
+    opacity: 0.6;
+}
+
+.corner-ornament::before,
+.corner-ornament::after {
+    content: '';
+    position: absolute;
+    border: 2px solid var(--color-gold-light);
+}
+
+.top-left {
+    top: 20px;
+    left: 20px;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 8px 0 0 0;
+}
+.top-left::before {
+    width: 20px;
+    height: 2px;
+    bottom: 8px;
+    left: 8px;
+}
+.top-left::after {
+    width: 2px;
+    height: 20px;
+    right: 8px;
+    top: 8px;
+}
+
+.top-right {
+    top: 20px;
+    right: 20px;
+    border-left: none;
+    border-bottom: none;
+    border-radius: 0 8px 0 0;
+}
+.top-right::before {
+    width: 20px;
+    height: 2px;
+    bottom: 8px;
+    right: 8px;
+}
+.top-right::after {
+    width: 2px;
+    height: 20px;
+    left: 8px;
+    top: 8px;
+}
+
+.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    border-right: none;
+    border-top: none;
+    border-radius: 0 0 0 8px;
+}
+.bottom-left::before {
+    width: 20px;
+    height: 2px;
+    top: 8px;
+    left: 8px;
+}
+.bottom-left::after {
+    width: 2px;
+    height: 20px;
+    right: 8px;
+    bottom: 8px;
+}
+
+.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    border-left: none;
+    border-top: none;
+    border-radius: 0 0 8px 0;
+}
+.bottom-right::before {
+    width: 20px;
+    height: 2px;
+    top: 8px;
+    right: 8px;
+}
+.bottom-right::after {
+    width: 2px;
+    height: 20px;
+    left: 8px;
+    bottom: 8px;
+}
+
+/* ============================================
+   SECTION 2: MAIN INVITATION PAGE
+   ============================================ */
+#main-invite {
+    padding: var(--spacing-sm);
+    overflow-y: auto;
+}
+
+.invite-wrapper {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+}
+
+/* Ornamental Frame */
+.ornamental-frame {
+    position: relative;
+    border: 3px solid var(--color-gold-primary);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl) var(--spacing-lg);
+    background: rgba(44, 5, 5, 0.92);
+    box-shadow: var(--shadow-soft), var(--shadow-gold);
+    animation: slideInUp var(--transition-medium) 0.3s forwards;
+    opacity: 0;
+}
+
+.page.active .ornamental-frame {
+    opacity: 1;
+}
+
+/* Frame corners with intricate CSS patterns */
+.frame-corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--color-gold-light);
+    z-index: 2;
+}
+
+.frame-corner.top-left {
+    top: -10px;
+    left: -10px;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 12px 0 0 0;
+}
+.frame-corner.top-right {
+    top: -10px;
+    right: -10px;
+    border-left: none;
+    border-bottom: none;
+    border-radius: 0 12px 0 0;
+}
+.frame-corner.bottom-left {
+    bottom: -10px;
+    left: -10px;
+    border-right: none;
+    border-top: none;
+    border-radius: 0 0 0 12px;
+}
+.frame-corner.bottom-right {
+    bottom: -10px;
+    right: -10px;
+    border-left: none;
+    border-top: none;
+    border-radius: 0 0 12px 0;
+}
+
+/* Add decorative inner detail to corners */
+.frame-corner::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-gold-primary);
+}
+.frame-corner.top-left::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+.frame-corner.top-right::after { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+.frame-corner.bottom-left::after { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+.frame-corner.bottom-right::after { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+
+/* Invite Content Layout */
+.invite-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    text-align: center;
+}
+
+/* Header Section */
+.invite-header {
+    margin-bottom: var(--spacing-sm);
+}
+
+.khmer-ceremony {
+    font-family: var(--font-khmer);
+    font-size: 1.3rem;
+    color: var(--color-gold-light);
+    letter-spacing: 2px;
+    margin-bottom: var(--spacing-xs);
+}
+
+/* Couple Names - UPDATED (Playfair Display, Italic) */
+.couple-names {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--color-gold-primary);
+    line-height: 1.2;
+    margin: var(--spacing-sm) 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    letter-spacing: 1px;
+}
+
+.ampersand-royal {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--color-gold-light);
+    font-size: 0.9em;
+    margin: 0 var(--spacing-xs);
+}
+
+.ceremony-subtitle {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+/* Guest Personalization */
+.guest-section {
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    margin: var(--spacing-md) 0;
+}
+
+.guest-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.guest-name {
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    font-weight: 400;
+    color: var(--color-text-primary);
+    font-style: italic;
+}
+
+.guest-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold-primary), transparent);
+    max-width: 100px;
+    margin: var(--spacing-sm) auto 0;
+    opacity: 0.6;
+}
+
+/* Details Card */
+.details-card {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    margin: var(--spacing-md) 0;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) 0;
+}
+
+.detail-icon {
+    font-size: 1.3rem;
+    color: var(--color-gold-light);
+}
+
+.detail-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.detail-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-gold-primary);
+}
+
+.detail-value {
+    font-size: 1.1rem;
+    color: var(--color-text-primary);
+    font-weight: 500;
+}
+
+.venue-address {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    font-weight: 400;
+}
+
+.detail-separator {
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(212, 175, 55, 0.4), 
+        transparent);
+    margin: var(--spacing-sm) 0;
+    max-width: 80%;
+    align-self: center;
+}
+
+/* Romantic Quote */
+.romantic-quote {
+    font-style: italic;
+    color: var(--color-text-secondary);
+    padding: var(--spacing-md);
+    border-left: 3px solid var(--color-gold-primary);
+    border-right: 3px solid var(--color-gold-primary);
+    margin: var(--spacing-md) 0;
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.romantic-quote p:first-child {
+    font-family: var(--font-khmer);
+    font-size: 1.1rem;
+    color: var(--color-gold-light);
+    margin-bottom: var(--spacing-xs);
+}
+
+.quote-en {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+}
+
+/* Footer */
+.invite-footer {
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.footer-text {
+    font-size: 1.1rem;
+    color: var(--color-gold-primary);
+    font-weight: 600;
+}
+
+.footer-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-gold-light), transparent);
+    max-width: 120px;
+    margin: var(--spacing-sm) auto;
+}
+
+.footer-note {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+/* Floating Particles (Subtle Animation) */
+.floating-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-particles::before,
+.floating-particles::after {
+    content: '✦';
+    position: absolute;
+    color: var(--color-gold-primary);
+    font-size: 0.8rem;
+    opacity: 0.3;
+    animation: float 8s ease-in-out infinite;
+}
+
+.floating-particles::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-particles::after {
+    top: 60%;
+    right: 15%;
+    animation-delay: -4s;
+    font-size: 0.6rem;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+        opacity: 0.6;
+    }
+}
+
+/* Fade animation for page transition */
+.page-transition {
+    animation: fadePage var(--transition-slow) forwards;
+}
+
+@keyframes fadePage {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN (Mobile-First)
+   ============================================ */
+
+/* Tablet adjustments */
+@media (min-width: 768px) {
+    .intro-content {
+        max-width: 600px;
+        padding: var(--spacing-xl);
+    }
+    
+    .ornamental-frame {
+        padding: var(--spacing-xl) var(--spacing-lg);
+    }
+    
+    .corner-ornament,
+    .frame-corner {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* Desktop enhancements */
+@media (min-width: 1024px) {
+    body {
+        background-image: 
+            radial-gradient(ellipse at center, var(--color-burgundy-light) 0%, var(--color-burgundy-dark) 100%),
+            repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(212, 175, 55, 0.02) 15px, rgba(212, 175, 55, 0.02) 30px),
+            url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zm0-30V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    .royal-btn {
+        padding: var(--spacing-sm) var(--spacing-xl);
+        font-size: 1rem;
+    }
+    
+    /* Add subtle hover effect to frame on desktop */
+    .ornamental-frame {
+        transition: box-shadow var(--transition-fast);
+    }
+    
+    .ornamental-frame:hover {
+        box-shadow: var(--shadow-soft), 0 0 35px rgba(212, 175, 55, 0.4);
+    }
+}
+
+/* High-DPI / Retina display optimization */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .gold-divider,
+    .guest-divider,
+    .detail-separator,
+    .footer-divider {
+        background-image: linear-gradient(90deg, 
+            transparent, 
+            var(--color-gold-primary), 
+            var(--color-gold-light), 
+            var(--color-gold-primary), 
+            transparent);
+    }
+}
+
+/* Reduced motion preference (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .floating-particles {
+        display: none;
+    }
+}
+
+/* Print styles (for guests who want to print) */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .page {
+        position: static;
+        height: auto;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    #intro-page {
+        display: none;
+    }
+    
+    .ornamental-frame {
+        border: 2px solid #D4AF37;
+        box-shadow: none;
+        background: white;
+        color: black;
+    }
+    
+    .royal-btn,
+    .floating-particles,
+    .corner-ornament {
+        display: none;
+    }
+}

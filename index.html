@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Royal Wedding Invitation - Sothun & Crush">
+    <title>Royal Wedding Invitation | Sothun & Crush</title>
+
+    <!-- Google Fonts: Playfair Display (English), Battambang (Khmer), Chopin Script (Couple Names) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Chopin+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========================================
+         SECTION 1: ROYAL ENTRY SCREEN (Intro)
+         ======================================== -->
+    <section id="intro-page" class="page active">
+        <!-- Decorative background pattern overlay -->
+        <div class="ornament-bg"></div>
+
+        <div class="intro-content">
+            <!-- Top decorative divider -->
+            <div class="divider gold-divider top"></div>
+
+            <!-- Main invitation text -->
+            <div class="intro-text">
+                <p class="khmer-text">សូមគោរពអញ្ជើញ</p>
+                <h1 class="intro-title">You Are Cordially Invited</h1>
+                <p class="intro-subtitle">To celebrate the union of</p>
+            </div>
+            <!-- Couple preview names -->
+            <div class="couple-preview">
+                <span class="name-preview">Sothun</span>
+                <span class="ampersand">&</span>
+                <span class="name-preview">Crush</span>
+            </div>
+            <!-- Call to Action Button -->
+            <button id="enter-btn" class="royal-btn" aria-label="Enter the invitation">
+                <span class="btn-text">Enter the Invitation</span>
+                <span class="btn-glow"></span>
+            </button>
+            <!-- Bottom decorative divider -->
+            <div class="divider gold-divider bottom"></div>
+        </div>
+        <!-- Corner ornamental elements -->
+        <div class="corner-ornament top-left"></div>
+        <div class="corner-ornament top-right"></div>
+        <div class="corner-ornament bottom-left"></div>
+        <div class="corner-ornament bottom-right"></div>
+    </section>
+
+
+    <!-- ========================================
+         SECTION 2: MAIN INVITATION PAGE
+         ======================================== -->
+    <section id="main-invite" class="page">
+        <div class="invite-wrapper">
+            <!-- Ornamental border frame -->
+            <div class="ornamental-frame">
+                <div class="frame-corner top-left"></div>
+                <div class="frame-corner top-right"></div>
+                <div class="frame-corner bottom-left"></div>
+                <div class="frame-corner bottom-right"></div>
+                <!-- Main content container -->
+                <div class="invite-content">
+                    <!-- Header: Khmer ceremony title + Couple names -->
+                    <header class="invite-header">
+                        <p class="khmer-ceremony">ពិធីមង្គលការ</p>
+                        <h1 class="couple-names">
+                            Sothun 
+                            <span class="ampersand-royal">&</span> 
+                            Crush
+                        </h1>
+                        <p class="ceremony-subtitle">Request the honor of your presence</p>
+                    </header>
+
+                    <!-- Guest Personalization Area -->
+                    <div class="guest-section">
+                        <p class="guest-label">Dear,</p>
+                        <h2 id="guest-name" class="guest-name">Our Beloved Guest</h2>
+                        <div class="guest-divider"></div>
+                    </div>
+
+                    <!-- Wedding Details Card -->
+                    <div class="details-card">
+                        <!-- Date -->
+                        <div class="detail-row">
+                            <span class="detail-icon"></span>
+                            <div class="detail-info">
+                                <span class="detail-label">Date</span>
+                                <span class="detail-value">Monday, febrary 30th, 2067</span>
+                            </div>
+                        </div>
+                        <div class="detail-separator"></div>
+                        <!-- Time -->
+                        <div class="detail-row">
+                            <span class="detail-icon"></span>
+                            <div class="detail-info">
+                                <span class="detail-label">Time</span>
+                                <span class="detail-value">08:00 AM — 11:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="detail-separator"></div>
+                        <!-- Venue -->
+                        <div class="detail-row">
+                            <span class="detail-icon"></span>
+                            <div class="detail-info">
+                                <span class="detail-label">Venue</span>
+                                <span class="detail-value">
+                                    Golden Tower Hotel<br>
+                                    <span class="venue-address">Phnom Penh, Cambodia</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Romantic Quote -->
+                    <blockquote class="romantic-quote">
+                        <p>"ស្នេហាគឺជាគន្លឹះមាសដែលបើកទ្វារសុភមង្គល"</p>
+                        <p class="quote-en">"Love is the golden key that opens the gates of happiness."</p>
+                    </blockquote>
+
+                    <!-- Footer -->
+                    <footer class="invite-footer">
+                        <p class="footer-text">With Joyful Hearts</p>
+                        <div class="footer-divider"></div>
+                        <p class="footer-note">We look forward to celebrating with you</p>
+                    </footer>
+
+                </div>
+            </div>
+            <!-- Subtle floating particles for elegance -->
+            <div class="floating-particles" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
